@@ -1,0 +1,14 @@
+import { useState } from 'react';
+import { CheckCircle2, X } from 'lucide-react';
+export default function Checkout({onClose,onComplete}){
+ const [name,setName]=useState('');const [email,setEmail]=useState('');const [submitted,setSubmitted]=useState(false);const [success,setSuccess]=useState(false);
+ const validEmail=/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+ const nameInvalid=submitted&&!name.trim();const emailInvalid=submitted&&!validEmail;
+ function submit(event){event.preventDefault();setSubmitted(true);if(!name.trim()||!validEmail)return;setSuccess(true);onComplete()}
+ return <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="checkout-title"><div className="w-full max-w-md rounded-2xl border border-white/10 bg-zinc-900 p-6 shadow-2xl">
+ <div className="flex items-center justify-between"><div><p className="text-xs font-bold tracking-[.2em] text-lime-300">FINALIZAÇÃO</p><h2 id="checkout-title" className="mt-1 text-xl font-semibold">Dados para entrega</h2></div><button onClick={onClose} aria-label="Fechar" className="rounded-lg p-2 text-zinc-400 hover:bg-white/10"><X size={19}/></button></div>
+ {success?<div className="py-9 text-center"><CheckCircle2 className="mx-auto text-lime-300" size={48}/><h3 className="mt-4 text-xl font-semibold">Pedido confirmado!</h3><p className="mt-2 text-sm text-zinc-400">Obrigado, {name}. Esta é uma confirmação demonstrativa.</p><button onClick={onClose} className="mt-6 rounded-xl bg-lime-300 px-6 py-3 text-sm font-bold text-zinc-950">Continuar</button></div>:<form onSubmit={submit} noValidate className="mt-6 space-y-4">
+ <div><label htmlFor="name" className="mb-2 block text-sm font-medium">Nome completo</label><input id="name" value={name} onChange={e=>setName(e.target.value)} placeholder="Digite seu nome" className={`w-full rounded-xl border bg-zinc-950 px-4 py-3 text-sm outline-none focus:border-lime-300 placeholder:text-zinc-600 ${nameInvalid?'border-red-500':'border-white/10'}`}/>{nameInvalid&&<p className="mt-2 text-xs text-red-400">O campo nome é obrigatório.</p>}</div>
+ <div><label htmlFor="email" className="mb-2 block text-sm font-medium">E-mail</label><input id="email" type="email" value={email} onChange={e=>setEmail(e.target.value)} placeholder="voce@email.com" className={`w-full rounded-xl border bg-zinc-950 px-4 py-3 text-sm outline-none focus:border-lime-300 placeholder:text-zinc-600 ${emailInvalid?'border-red-500':'border-white/10'}`}/>{emailInvalid&&<p className="mt-2 text-xs text-red-400">Informe um e-mail válido.</p>}</div>
+ <button type="submit" className="w-full rounded-xl bg-lime-300 px-4 py-3 text-sm font-bold text-zinc-950 hover:bg-lime-200">Confirmar pedido</button><p className="text-center text-xs text-zinc-500">Demonstração acadêmica. Nenhum pagamento será realizado.</p></form>}</div></div>;
+}
